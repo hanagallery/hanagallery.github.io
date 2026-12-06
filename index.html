@@ -1098,13 +1098,20 @@
             message: msgText.value.trim()
           })
         }).then(function (res) {
-          return res.json().then(function (data) {
+          /* 応答はまずテキストで受け取り、JSONとして読めた場合だけ中身を確認する。
+             配信サービスは送信を受け付けても、リダイレクト後のHTMLなど
+             JSON以外の応答を返すことがあり、その場合でもメールは届いているため、
+             「HTTPが正常で、明示的な失敗でない」ものを送信成功として扱う。 */
+          return res.text().then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (e) { data = null; }
             return { ok: res.ok, data: data };
           }).catch(function () {
             return { ok: res.ok, data: null };
           });
         }).then(function (result) {
-          var delivered = result.ok && result.data && String(result.data.success) === "true";
+          var explicitFail = result.data && String(result.data.success) === "false";
+          var delivered = result.ok && !explicitFail;
           if (!delivered) throw new Error("not delivered");
           /* 配信サービスの成功応答を確認してから、ありがとう画面に切り替える */
           msgForm.style.display = "none";
