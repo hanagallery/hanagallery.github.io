@@ -250,6 +250,31 @@
       .sns-card .arrow { margin-left: auto; color: var(--pink); font-size: 1.2rem; flex: none; }
       .sns-note { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 18px auto 0; max-width: 480px; }
 
+      /* ---------- message（感想メッセージボックス） ---------- */
+      .message-card {
+        background: var(--card); border: 1px solid var(--pink-line);
+        border-radius: 22px; box-shadow: var(--shadow);
+        padding: 32px 22px; text-align: center; max-width: 680px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .message-card { padding: 40px 36px; } }
+      .message-card .msg-ribbon { width: 44px; margin: 0 auto 12px; color: var(--pink); }
+      .message-card p { margin: 0 0 1em; font-size: 0.95rem; color: var(--ink-soft); }
+      .message-card p strong { color: var(--ink); }
+      .message-card .msg-note { font-size: 0.82rem; margin: 16px 0 0; }
+      /* フォームを収めるボックス（お手紙ボックス風） */
+      .form-box {
+        margin-top: 22px; text-align: left;
+        background: var(--bg-soft);
+        border: 1.5px dashed var(--pink-line);
+        border-radius: 16px; padding: 10px;
+      }
+      .form-box iframe {
+        display: block; width: 100%; height: 780px;
+        border: 0; border-radius: 10px; background: #fff;
+      }
+      @media (max-width: 560px) { .form-box iframe { height: 860px; } }
+      .form-fallback { font-size: 0.85rem; margin: 14px 0 0; }
+
       /* ---------- footer ---------- */
       footer {
         margin-top: 64px; border-top: 1px solid var(--pink-line);
@@ -546,6 +571,7 @@
           <a href="#gallery">GALLERY</a>
           <a href="#about">ABOUT</a>
           <a href="#sns">SNS</a>
+          <a href="#message">MESSAGE</a>
         </nav>
       </div>
     </header>
@@ -684,6 +710,45 @@
           </p>
         </div>
       </section>
+
+      <!-- ============ MESSAGE（匿名の感想フォーム） ============ -->
+      <section id="message">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="en">MESSAGE</h2>
+            <p class="jp">感想を送る</p>
+            <svg class="flourish" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 5 Q 30 -2 60 5 T 118 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+
+          <div class="message-card">
+            <svg class="msg-ribbon" aria-hidden="true"><use href="#ic-ribbon"/></svg>
+            <p>
+              作品への感想や、配信の感想、応援メッセージなど、<br />
+              なんでも気軽に送ってください🌸
+            </p>
+            <p>
+              <strong>匿名で送れます。</strong><br />
+              お名前やメールアドレスの入力は不要です。<br />
+              下のボックスに書いて、そのまま送信できます✉️
+            </p>
+            <div class="form-box">
+              <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSfePN-38gn-i4Ec4ARWEStBfDUauUePJ6TK20lXsZgT4nTuSA/viewform?embedded=true"
+                title="匿名メッセージ・感想フォーム"
+                loading="lazy"
+              >読み込んでいます…</iframe>
+            </div>
+            <p class="form-fallback">
+              ボックスが表示されない場合は
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfePN-38gn-i4Ec4ARWEStBfDUauUePJ6TK20lXsZgT4nTuSA/viewform" target="_blank" rel="noopener">こちらのフォーム</a>
+              から送れます。
+            </p>
+            <p class="msg-note">
+              いただいたメッセージは、はなが大切に読ませていただきます🎀
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -693,6 +758,7 @@
         <a href="#gallery">GALLERY</a>
         <a href="#about">ABOUT</a>
         <a href="#sns">SNS</a>
+        <a href="#message">MESSAGE</a>
       </nav>
       <p class="copy">© Hana's Gallery</p>
     </footer>
