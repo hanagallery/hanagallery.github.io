@@ -780,11 +780,7 @@
               メッセージは、はなのメールに直接届きます。
             </p>
             <div class="form-box">
-              <form class="msg-form" id="msgForm" action="https://formsubmit.co/rinopaopaopao@gmail.com" method="POST" novalidate>
-                <input type="hidden" name="_subject" value="【Hana's Gallery】感想メッセージが届きました" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_next" value="https://hanagallery.github.io/?sent=1#message" />
+              <form class="msg-form" id="msgForm" novalidate>
                 <label for="msgText">メッセージ</label>
                 <textarea
                   id="msgText"
@@ -1057,16 +1053,18 @@
         }, { passive: true });
       }
 
-      /* ---------- メッセージボックス：通常のフォーム送信（POST）でメール送信 ---------- */
-      /* 送信先はメール配信サービス FormSubmit（はなのメール宛に届きます）。
-         送信ボタンで通常のフォーム送信を行い、FormSubmit の _next 設定で
-         このページ（?sent=1#message）に戻ってきて、ありがとう表示を出します。 */
+      /* ---------- メッセージボックス：Web3Forms API へ AJAX（JSON）送信 ---------- */
+      /* 送信先はメール配信サービス Web3Forms（はなのメール宛に届きます）。
+         ページ遷移せずに送信し、成功したらありがとう表示を出します。 */
       var msgForm = document.getElementById("msgForm");
       var msgText = document.getElementById("msgText");
       var msgCount = document.getElementById("msgCount");
       var msgError = document.getElementById("msgError");
       var msgSend = document.getElementById("msgSend");
       var msgSuccess = document.getElementById("msgSuccess");
+      var WEB3FORMS_ACCESS_KEY = "7168cfb5-a63b-47dc-8cd3-900fbf569128";
+      var MSG_EMPTY_TEXT = "メッセージを書いてから送信してね✏️";
+      var MSG_FAIL_TEXT = "送信できませんでした🥺 もう一度試してみてね";
 
       function updateMsgCount() {
         msgCount.textContent = msgText.value.length + " / 2000文字";
@@ -1074,35 +1072,59 @@
       function setSendLabel(label) {
         msgSend.lastChild.textContent = " " + label + " ";
       }
+      function showMsgError(text) {
+        msgError.textContent = text;
+        msgError.classList.add("show");
+      }
       msgText.addEventListener("input", function () {
         updateMsgCount();
         if (msgText.value.trim()) msgError.classList.remove("show");
       });
       msgForm.addEventListener("submit", function (e) {
+        e.preventDefault();
         if (!msgText.value.trim()) {
-          /* 空のときだけ送信を止めて、案内を表示する */
-          e.preventDefault();
-          msgError.classList.add("show");
+          /* 空のときは送信せず、案内を表示する */
+          showMsgError(MSG_EMPTY_TEXT);
           msgText.focus();
           return;
         }
-        /* 入力があれば、そのまま通常のフォーム送信（ページ遷移）を行う */
+        msgError.classList.remove("show");
+        msgSend.disabled = true;
         setSendLabel("送信中…");
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: "【Hana's Gallery】感想メッセージが届きました",
+            from_name: "Hana's Gallery",
+            message: msgText.value
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            if (res.ok && data && data.success) {
+              msgForm.style.display = "none";
+              msgSuccess.classList.add("show");
+            } else {
+              showMsgError(MSG_FAIL_TEXT);
+            }
+          });
+        }).catch(function () {
+          showMsgError(MSG_FAIL_TEXT);
+        }).then(function () {
+          msgSend.disabled = false;
+          setSendLabel("メッセージを送る");
+        });
       });
       document.getElementById("msgAgain").addEventListener("click", function () {
         msgSuccess.classList.remove("show");
         msgForm.style.display = "";
         msgForm.reset();
         updateMsgCount();
+        msgSend.disabled = false;
         setSendLabel("メッセージを送る");
         msgText.focus();
       });
-
-      /* 送信を終えてページに戻ってきたら（?sent=1）、ありがとう表示を出す */
-      if (new URLSearchParams(window.location.search).get("sent") === "1") {
-        msgForm.style.display = "none";
-        msgSuccess.classList.add("show");
-      }
 
       renderWorks();
       renderHero();
