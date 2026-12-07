@@ -250,74 +250,6 @@
       .sns-card .arrow { margin-left: auto; color: var(--pink); font-size: 1.2rem; flex: none; }
       .sns-note { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 18px auto 0; max-width: 480px; }
 
-      /* ---------- message（感想メッセージボックス） ---------- */
-      .message-card {
-        background: var(--card); border: 1px solid var(--pink-line);
-        border-radius: 22px; box-shadow: var(--shadow);
-        padding: 32px 22px; text-align: center; max-width: 680px; margin: 0 auto;
-      }
-      @media (min-width: 720px) { .message-card { padding: 40px 36px; } }
-      .message-card .msg-ribbon { width: 44px; margin: 0 auto 12px; color: var(--pink); }
-      .message-card p { margin: 0 0 1em; font-size: 0.95rem; color: var(--ink-soft); }
-      .message-card p strong { color: var(--ink); }
-      .message-card .msg-note { font-size: 0.82rem; margin: 16px 0 0; }
-      /* 独自のメッセージボックス（お手紙ボックス風） */
-      .form-box {
-        margin-top: 22px; text-align: left;
-        background: var(--bg-soft);
-        border: 1.5px dashed var(--pink-line);
-        border-radius: 16px; padding: 20px 18px;
-      }
-      @media (min-width: 720px) { .form-box { padding: 26px 24px; } }
-      .msg-form label {
-        display: block; font-weight: 900; font-size: 0.95rem;
-        letter-spacing: 0.06em; color: var(--ink); margin-bottom: 8px;
-      }
-      .msg-form textarea {
-        display: block; width: 100%; min-height: 170px; resize: vertical;
-        font: inherit; font-size: 1rem; line-height: 1.8; color: var(--ink);
-        background: var(--card); border: 1.5px solid var(--pink-line);
-        border-radius: 14px; padding: 14px 16px;
-      }
-      .msg-form textarea::placeholder { color: var(--ink-soft); }
-      .msg-form textarea:focus {
-        outline: none; border-color: var(--pink);
-        box-shadow: 0 0 0 3px var(--pink-pale);
-      }
-      .msg-meta {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px; margin-top: 8px;
-      }
-      .msg-count { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.04em; }
-      .msg-error {
-        display: none; font-size: 0.85rem; font-weight: 700;
-        color: var(--pink-deep); margin: 0;
-      }
-      .msg-error.show { display: block; }
-      .msg-send {
-        display: flex; width: 100%; align-items: center; justify-content: center; gap: 9px;
-        margin-top: 16px; padding: 15px 28px; min-height: 54px;
-        background: var(--pink-deep); color: #fff; border: 0; cursor: pointer;
-        font: inherit; font-weight: 900; font-size: 1.02rem; letter-spacing: 0.08em;
-        border-radius: 999px; box-shadow: 0 8px 20px rgba(201, 95, 140, 0.35);
-        transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-      }
-      .msg-send:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(201, 95, 140, 0.4); }
-      .msg-send:disabled { opacity: 0.65; transform: none; cursor: wait; }
-      .msg-send svg { width: 19px; height: 19px; flex: none; }
-      .msg-success { display: none; text-align: center; padding: 18px 6px 8px; }
-      .msg-success.show { display: block; }
-      .msg-success .suc-ribbon { width: 44px; margin: 0 auto 10px; color: var(--pink); }
-      .msg-success h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 900; color: var(--ink); }
-      .msg-success p { margin: 0 0 18px; font-size: 0.9rem; }
-      .msg-again {
-        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-        background: var(--card); color: var(--pink-deep); font: inherit;
-        border: 1.5px solid var(--pink-line); border-radius: 999px;
-        font-weight: 900; font-size: 0.9rem; letter-spacing: 0.06em;
-        padding: 10px 24px; min-height: 46px;
-      }
-
       /* ---------- footer ---------- */
       footer {
         margin-top: 64px; border-top: 1px solid var(--pink-line);
@@ -572,10 +504,6 @@
         <symbol id="ic-heart" viewBox="0 0 24 24">
           <path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z" fill="currentColor"/>
         </symbol>
-        <symbol id="ic-mail" viewBox="0 0 24 24">
-          <rect x="2.8" y="5" width="18.4" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M4.5 7.5 L12 13.2 L19.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
         <symbol id="ic-play" viewBox="0 0 24 24">
           <rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
           <path d="M10.2 9.3v5.4c0 .8.9 1.3 1.6.9l4.2-2.7c.6-.4.6-1.4 0-1.8l-4.2-2.7c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/>
@@ -618,7 +546,6 @@
           <a href="#gallery">GALLERY</a>
           <a href="#about">ABOUT</a>
           <a href="#sns">SNS</a>
-          <a href="#message">MESSAGE</a>
         </nav>
       </div>
     </header>
@@ -758,61 +685,6 @@
         </div>
       </section>
 
-      <!-- ============ MESSAGE（匿名の感想フォーム） ============ -->
-      <section id="message">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 class="en">MESSAGE</h2>
-            <p class="jp">感想を送る</p>
-            <svg class="flourish" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 5 Q 30 -2 60 5 T 118 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          </div>
-
-          <div class="message-card">
-            <svg class="msg-ribbon" aria-hidden="true"><use href="#ic-ribbon"/></svg>
-            <p>
-              作品への感想や、配信の感想、応援メッセージなど、<br />
-              なんでも気軽に送ってください🌸
-            </p>
-            <p>
-              <strong>匿名で送れます。</strong><br />
-              お名前やメールアドレスの入力は不要です。<br />
-              下のボックスに書いて、送信ボタンを押すだけ✉️<br />
-              メッセージは、はなのメールに直接届きます。
-            </p>
-            <div class="form-box">
-              <form class="msg-form" id="msgForm" novalidate>
-                <label for="msgText">メッセージ</label>
-                <textarea
-                  id="msgText"
-                  name="message"
-                  rows="6"
-                  maxlength="2000"
-                  placeholder="例：冬のサムネイル、とってもかわいかったです🌸"
-                  required
-                ></textarea>
-                <div class="msg-meta">
-                  <p class="msg-error" id="msgError" role="alert">メッセージを書いてから送信してね✏️</p>
-                  <span class="msg-count" id="msgCount" style="margin-left:auto;">0 / 2000文字</span>
-                </div>
-                <button class="msg-send" type="submit" id="msgSend">
-                  <svg aria-hidden="true"><use href="#ic-mail"/></svg>
-                  メッセージを送る
-                </button>
-              </form>
-              <div class="msg-success" id="msgSuccess" aria-live="polite">
-                <svg class="suc-ribbon" aria-hidden="true"><use href="#ic-ribbon"/></svg>
-                <h3>ありがとうございます🌸</h3>
-                <p>メッセージが届きました✉️<br />はなが大切に読ませていただきます🎀</p>
-                <button class="msg-again" type="button" id="msgAgain">もう1通送る</button>
-              </div>
-            </div>
-            <p class="msg-note">
-              送信ボタンを押すと、メッセージがそのまま届きます。<br />
-              送った方の情報は集めていません。
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer>
@@ -822,7 +694,6 @@
         <a href="#gallery">GALLERY</a>
         <a href="#about">ABOUT</a>
         <a href="#sns">SNS</a>
-        <a href="#message">MESSAGE</a>
       </nav>
       <p class="copy">© Hana's Gallery</p>
     </footer>
@@ -1052,79 +923,6 @@
           });
         }, { passive: true });
       }
-
-      /* ---------- メッセージボックス：Web3Forms API へ AJAX（JSON）送信 ---------- */
-      /* 送信先はメール配信サービス Web3Forms（はなのメール宛に届きます）。
-         ページ遷移せずに送信し、成功したらありがとう表示を出します。 */
-      var msgForm = document.getElementById("msgForm");
-      var msgText = document.getElementById("msgText");
-      var msgCount = document.getElementById("msgCount");
-      var msgError = document.getElementById("msgError");
-      var msgSend = document.getElementById("msgSend");
-      var msgSuccess = document.getElementById("msgSuccess");
-      var WEB3FORMS_ACCESS_KEY = "7168cfb5-a63b-47dc-8cd3-900fbf569128";
-      var MSG_EMPTY_TEXT = "メッセージを書いてから送信してね✏️";
-      var MSG_FAIL_TEXT = "送信できませんでした🥺 もう一度試してみてね";
-
-      function updateMsgCount() {
-        msgCount.textContent = msgText.value.length + " / 2000文字";
-      }
-      function setSendLabel(label) {
-        msgSend.lastChild.textContent = " " + label + " ";
-      }
-      function showMsgError(text) {
-        msgError.textContent = text;
-        msgError.classList.add("show");
-      }
-      msgText.addEventListener("input", function () {
-        updateMsgCount();
-        if (msgText.value.trim()) msgError.classList.remove("show");
-      });
-      msgForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!msgText.value.trim()) {
-          /* 空のときは送信せず、案内を表示する */
-          showMsgError(MSG_EMPTY_TEXT);
-          msgText.focus();
-          return;
-        }
-        msgError.classList.remove("show");
-        msgSend.disabled = true;
-        setSendLabel("送信中…");
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: "【Hana's Gallery】感想メッセージが届きました",
-            from_name: "Hana's Gallery",
-            message: msgText.value
-          })
-        }).then(function (res) {
-          return res.json().catch(function () { return null; }).then(function (data) {
-            if (res.ok && data && data.success) {
-              msgForm.style.display = "none";
-              msgSuccess.classList.add("show");
-            } else {
-              showMsgError(MSG_FAIL_TEXT);
-            }
-          });
-        }).catch(function () {
-          showMsgError(MSG_FAIL_TEXT);
-        }).then(function () {
-          msgSend.disabled = false;
-          setSendLabel("メッセージを送る");
-        });
-      });
-      document.getElementById("msgAgain").addEventListener("click", function () {
-        msgSuccess.classList.remove("show");
-        msgForm.style.display = "";
-        msgForm.reset();
-        updateMsgCount();
-        msgSend.disabled = false;
-        setSendLabel("メッセージを送る");
-        msgText.focus();
-      });
 
       renderWorks();
       renderHero();
