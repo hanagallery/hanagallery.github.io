@@ -780,7 +780,11 @@
               メッセージは、はなのメールに直接届きます。
             </p>
             <div class="form-box">
-              <form class="msg-form" id="msgForm" novalidate>
+              <form class="msg-form" id="msgForm" action="https://formsubmit.co/rinopaopaopao@gmail.com" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="【Hana's Gallery】感想メッセージが届きました" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_next" value="https://hanagallery.github.io/?sent=1#message" />
                 <label for="msgText">メッセージ</label>
                 <textarea
                   id="msgText"
@@ -794,7 +798,6 @@
                   <p class="msg-error" id="msgError" role="alert">メッセージを書いてから送信してね✏️</p>
                   <span class="msg-count" id="msgCount" style="margin-left:auto;">0 / 2000文字</span>
                 </div>
-                <p class="msg-error" id="msgSendError" role="alert" style="margin-top:10px;">送信できませんでした💦 もう一度試してみてね。</p>
                 <button class="msg-send" type="submit" id="msgSend">
                   <svg aria-hidden="true"><use href="#ic-mail"/></svg>
                   メッセージを送る
@@ -1054,17 +1057,16 @@
         }, { passive: true });
       }
 
-      /* ---------- メッセージボックス：独自ボタンでメール送信 ---------- */
-      /* 送信先はメール配信サービス FormSubmit（はなのメール宛に届きます） */
-      var MSG_ENDPOINT = "https://formsubmit.co/ajax/rinopaopaopao@gmail.com";
+      /* ---------- メッセージボックス：通常のフォーム送信（POST）でメール送信 ---------- */
+      /* 送信先はメール配信サービス FormSubmit（はなのメール宛に届きます）。
+         送信ボタンで通常のフォーム送信を行い、FormSubmit の _next 設定で
+         このページ（?sent=1#message）に戻ってきて、ありがとう表示を出します。 */
       var msgForm = document.getElementById("msgForm");
       var msgText = document.getElementById("msgText");
       var msgCount = document.getElementById("msgCount");
       var msgError = document.getElementById("msgError");
-      var msgSendError = document.getElementById("msgSendError");
       var msgSend = document.getElementById("msgSend");
       var msgSuccess = document.getElementById("msgSuccess");
-      var msgSending = false;
 
       function updateMsgCount() {
         msgCount.textContent = msgText.value.length + " / 2000文字";
@@ -1077,62 +1079,30 @@
         if (msgText.value.trim()) msgError.classList.remove("show");
       });
       msgForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (msgSending) return;
         if (!msgText.value.trim()) {
+          /* 空のときだけ送信を止めて、案内を表示する */
+          e.preventDefault();
           msgError.classList.add("show");
           msgText.focus();
           return;
         }
-        msgSending = true;
-        msgSendError.classList.remove("show");
-        msgSend.disabled = true;
+        /* 入力があれば、そのまま通常のフォーム送信（ページ遷移）を行う */
         setSendLabel("送信中…");
-        fetch(MSG_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: "【Hana's Gallery】感想メッセージが届きました",
-            _template: "table",
-            _captcha: "false",
-            message: msgText.value.trim()
-          })
-        }).then(function (res) {
-          /* 応答はまずテキストで受け取り、JSONとして読めた場合だけ中身を確認する。
-             配信サービスは送信を受け付けても、リダイレクト後のHTMLなど
-             JSON以外の応答を返すことがあり、その場合でもメールは届いているため、
-             「HTTPが正常で、明示的な失敗でない」ものを送信成功として扱う。 */
-          return res.text().then(function (text) {
-            var data = null;
-            try { data = JSON.parse(text); } catch (e) { data = null; }
-            return { ok: res.ok, data: data };
-          }).catch(function () {
-            return { ok: res.ok, data: null };
-          });
-        }).then(function (result) {
-          var explicitFail = result.data && String(result.data.success) === "false";
-          var delivered = result.ok && !explicitFail;
-          if (!delivered) throw new Error("not delivered");
-          /* 配信サービスの成功応答を確認してから、ありがとう画面に切り替える */
-          msgForm.style.display = "none";
-          msgSuccess.classList.add("show");
-        }).catch(function () {
-          msgSendError.classList.add("show");
-        }).finally(function () {
-          msgSending = false;
-          msgSend.disabled = false;
-          setSendLabel("メッセージを送る");
-        });
       });
       document.getElementById("msgAgain").addEventListener("click", function () {
         msgSuccess.classList.remove("show");
         msgForm.style.display = "";
         msgForm.reset();
         updateMsgCount();
-        msgSend.disabled = false;
         setSendLabel("メッセージを送る");
         msgText.focus();
       });
+
+      /* 送信を終えてページに戻ってきたら（?sent=1）、ありがとう表示を出す */
+      if (new URLSearchParams(window.location.search).get("sent") === "1") {
+        msgForm.style.display = "none";
+        msgSuccess.classList.add("show");
+      }
 
       renderWorks();
       renderHero();
