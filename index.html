@@ -334,12 +334,14 @@
       }
       .ent-cat .chara-img {
         width: 100%; height: auto; display: block;
-        animation: chara-wiggle 0.9s ease-in-out 1.9s infinite alternate;
+        animation: chara-sway 3.6s ease-in-out 1.15s infinite;
         transform-origin: 50% 88%;
+        will-change: transform;
       }
-      @keyframes chara-wiggle {
-        from { transform: rotate(-2.4deg) translateY(0); }
-        to { transform: rotate(2.4deg) translateY(-3px); }
+      /* トップのキャラが、左右に小さく傾きながらゆっくりゆらゆら揺れ続ける */
+      @keyframes chara-sway {
+        0%, 100% { transform: rotate(-1.8deg) translateY(0); }
+        50% { transform: rotate(1.8deg) translateY(-4px); }
       }
       .cat-heart {
         position: absolute; z-index: 2; opacity: 0; pointer-events: none;
@@ -493,6 +495,9 @@
           animation: none !important;
         }
         .work.reveal-play {
+          animation: none !important;
+        }
+        .ent-cat .chara-img {
           animation: none !important;
         }
       }
