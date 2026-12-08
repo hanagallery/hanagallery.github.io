@@ -45,9 +45,9 @@
         }
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
       body {
-        margin: 0;
+        margin: 0; overflow-x: clip;
         background: var(--bg);
         color: var(--ink);
         font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
@@ -168,6 +168,15 @@
       .work {
         background: var(--card); border: 1px solid var(--pink-line);
         border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
+      }
+      /* スクロールで画面に入ったとき、ふわっと浮かび上がる */
+      .work.reveal-play {
+        animation: work-reveal 0.8s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+        will-change: opacity, transform;
+      }
+      @keyframes work-reveal {
+        from { opacity: 0; transform: translateY(26px); }
+        to { opacity: 1; transform: translateY(0); }
       }
       .work figure { margin: 0; position: relative; cursor: zoom-in; }
       .work figure img { width: 100%; height: auto; }
@@ -390,7 +399,7 @@
 
       /* お部屋に一歩入るようなズームと、ヒーローの迎え入れ */
       @keyframes room-in {
-        from { transform: scale(1.045); filter: brightness(1.05); }
+        from { transform: scale(0.97); filter: brightness(1.05); }
         to { transform: scale(1); filter: brightness(1); }
       }
       @keyframes head-in {
@@ -481,6 +490,9 @@
         main, header.site-head,
         .hero .ribbon-top, .hero h1, .hero .subtitle, .hero .concept,
         .hero .ornament, .hero-frame, .hero-caption, .intro {
+          animation: none !important;
+        }
+        .work.reveal-play {
           animation: none !important;
         }
       }
@@ -924,7 +936,25 @@
         }, { passive: true });
       }
 
+      /* ---------- スクロールで作品がふわっと浮かび上がる ---------- */
+      function setupScrollReveal() {
+        var cards = document.querySelectorAll(".work");
+        if (!cards.length) return;
+        var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced || !("IntersectionObserver" in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("reveal-play");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        cards.forEach(function (card) { io.observe(card); });
+      }
+
       renderWorks();
+      setupScrollReveal();
       renderHero();
     </script>
   </body>
