@@ -92,6 +92,12 @@
         display: inline-flex; align-items: center;
       }
       nav.main-nav a:hover, nav.main-nav a:focus-visible { background: var(--bg-soft); color: var(--pink-deep); }
+      @media (max-width: 560px) {
+        .head-inner { padding: 8px 10px; gap: 4px; }
+        .head-logo { font-size: 1rem; }
+        nav.main-nav { flex-wrap: nowrap; gap: 0; }
+        nav.main-nav a { font-size: 0.65rem; letter-spacing: 0.02em; padding: 8px 4px; }
+      }
 
       /* ---------- hero (HOME) ---------- */
       .hero { text-align: center; padding: 56px 20px 30px; position: relative; overflow: hidden; }
@@ -253,6 +259,37 @@
         font-size: 0.8rem; font-weight: 700; border: 1px solid var(--pink-line);
         background: var(--bg-soft); color: var(--ink); border-radius: 999px; padding: 6px 14px;
       }
+
+      /* ---------- order（料金・依頼方法） ---------- */
+      .order-card {
+        background: var(--card); border: 1px solid var(--pink-line);
+        border-radius: 22px; box-shadow: var(--shadow); padding: 30px 26px;
+        max-width: 640px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .order-card { padding: 38px 42px; } }
+      .order-price { text-align: center; padding-bottom: 22px; border-bottom: 1px dotted var(--pink-line); }
+      .order-price .op-ribbon { width: 44px; height: 28px; margin: 0 auto 8px; color: var(--pink); }
+      .order-price .op-item { margin: 0; font-size: 1.02rem; font-weight: 900; letter-spacing: 0.06em; }
+      .order-price .op-amount {
+        margin: 6px 0 0; font-size: clamp(1.4rem, 6vw, 2.2rem); font-weight: 900;
+        line-height: 1.35; color: var(--pink-deep); letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .order-list { margin: 6px 0 0; }
+      .order-row {
+        display: grid; grid-template-columns: 38% 1fr; gap: 6px 14px;
+        padding: 14px 2px; border-bottom: 1px dotted var(--pink-line);
+        font-size: 0.95rem;
+      }
+      .order-row:last-child { border-bottom: none; }
+      .order-row dt { color: var(--pink-deep); font-weight: 900; }
+      .order-row dd { margin: 0; color: var(--ink); }
+      @media (max-width: 520px) {
+        .order-row { grid-template-columns: 1fr; gap: 2px; padding: 13px 2px; }
+        .order-row dt { font-size: 0.88rem; }
+      }
+      .order-cta { text-align: center; margin: 24px 0 0; }
+      .order-note { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 14px 0 0; }
 
       /* ---------- sns ---------- */
       .sns-list { display: grid; gap: 16px; max-width: 560px; margin: 0 auto; }
@@ -582,6 +619,7 @@
           <a href="#home">HOME</a>
           <a href="#gallery">GALLERY</a>
           <a href="#about">ABOUT</a>
+          <a href="#order">ORDER</a>
           <a href="#sns">SNS</a>
         </nav>
       </div>
@@ -688,6 +726,45 @@
         </div>
       </section>
 
+      <!-- ============ ORDER（料金・依頼方法） ============ -->
+      <section id="order">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="en">ORDER</h2>
+            <p class="jp">料金・依頼方法</p>
+            <svg class="flourish" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 5 Q 30 -2 60 5 T 118 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+
+          <div class="order-card">
+            <div class="order-price">
+              <svg class="op-ribbon" aria-hidden="true"><use href="#ic-ribbon"/></svg>
+              <p class="op-item">配信サムネイル 1枚</p>
+              <p class="op-amount">有償コイン 3,000コイン</p>
+            </div>
+            <dl class="order-list">
+              <div class="order-row">
+                <dt>お支払い</dt>
+                <dd>ミラティブの有償コインのみ（送り方は相談）</dd>
+              </div>
+              <div class="order-row">
+                <dt>依頼方法</dt>
+                <dd>XのDMで相談</dd>
+              </div>
+              <div class="order-row">
+                <dt>納期・修正回数</dt>
+                <dd>DMで相談</dd>
+              </div>
+            </dl>
+            <p class="order-cta">
+              <a class="btn" href="https://x.com/hana_game0705" target="_blank" rel="noopener">XのDMで相談する
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-heart"/></svg>
+              </a>
+            </p>
+            <p class="order-note">気になることがあれば、まずはお気軽にDMで声をかけてください🌸</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ SNS ============ -->
       <section id="sns">
         <div class="wrap">
@@ -733,6 +810,7 @@
         <a href="#home">HOME</a>
         <a href="#gallery">GALLERY</a>
         <a href="#about">ABOUT</a>
+        <a href="#order">ORDER</a>
         <a href="#sns">SNS</a>
       </nav>
       <p class="copy">© Hana's Gallery</p>
